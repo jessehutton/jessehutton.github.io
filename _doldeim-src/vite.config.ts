@@ -1,5 +1,11 @@
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
-// Single-file build for the live preview. Drop the plugin when moving into the site's own build.
-export default defineConfig({ base: './', plugins: [viteSingleFile()] });
+// Two single-file builds: the free page (index.html) and, with --mode premium, the premium page.
+export default defineConfig(({ mode }) => ({
+  base: './',
+  plugins: [viteSingleFile()],
+  build: mode === 'premium'
+    ? { outDir: 'dist-premium', rollupOptions: { input: 'premium.html' } }
+    : { outDir: 'dist' },
+}));

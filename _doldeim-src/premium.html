@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doldeim the Reader · Premium</title>
+<meta name="description" content="Ask Doldeim the Reader a question. Sign in with Twitch, choose a spread, turn over your cards, and receive a personal reading written from the cards you drew.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="s-intro">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="cloudf" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="5" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.55"/>
+  </filter>
+</svg>
+
+<div class="scene" aria-hidden="true">
+  <canvas id="stars"></canvas>
+  <div class="moon"></div>
+  <div class="cloud c-left"><svg preserveAspectRatio="none" viewBox="0 0 1000 1000"><rect width="1000" height="1000" filter="url(#cloudf)"/></svg></div>
+  <div class="cloud c-right"><svg preserveAspectRatio="none" viewBox="0 0 1000 1000"><g transform="scale(-1 1) translate(-1000 0)"><rect width="1000" height="1000" filter="url(#cloudf)"/></g></svg></div>
+  <div class="cloud c-low"><svg preserveAspectRatio="none" viewBox="0 0 1000 400"><rect width="1000" height="400" filter="url(#cloudf)"/></svg></div>
+  <svg id="bolts" class="bolts"></svg>
+  <div id="flash" class="flash"></div>
+</div>
+
+<h1 id="title" class="title">Doldeim the Reader<small class="t-sub">Premium</small></h1>
+<button type="button" id="skip" class="skip">Skip</button>
+
+<section id="gate" class="gate" aria-label="Ask Doldeim" hidden>
+  <div class="gate-card" id="gate-body" aria-live="polite"></div>
+</section>
+
+<section id="pick" class="pick" aria-label="Choose a spread" hidden>
+  <p class="prompt">Choose your spread</p>
+  <div id="grid" class="grid"></div>
+  <label class="switch"><input type="checkbox" id="rev" checked><span class="track" aria-hidden="true"></span>Include reversed cards</label>
+</section>
+
+<section id="read" class="read" aria-label="Your reading" hidden>
+  <h2 id="sp-name" class="sp-name"></h2>
+  <p id="asked" class="asked"></p>
+  <div class="deck-wrap">
+    <button type="button" id="prev" class="arrow prev" aria-label="Previous card">&#8249;</button>
+    <div id="deck" class="deck"></div>
+    <button type="button" id="next" class="arrow next" aria-label="Next card">&#8250;</button>
+  </div>
+  <button type="button" id="speak" class="speak" tabindex="-1">&#10022; Doldeim&rsquo;s Reading</button>
+  <div id="desc" class="desc" aria-live="polite"></div>
+</section>
+
+<button type="button" id="again" class="again" hidden>Try Again</button>
+<p class="note">For entertainment and reflection</p>
+<script type="module" src="/src/premium.ts"></script>
+</body>
+</html>

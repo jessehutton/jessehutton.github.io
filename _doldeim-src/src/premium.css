@@ -1,0 +1,55 @@
+/* Premium additions: same sky, same type; a glass card for the question, and Doldeim's reading. */
+.t-sub{display:block;margin-top:.35em;font:500 .26em/1 Cinzel,serif;letter-spacing:.5em;text-indent:.5em}
+
+.gate{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:4dvh 10vw;opacity:0;transition:opacity .6s}
+.gate.on{opacity:1;transition-delay:.7s}
+.gate.leaving{opacity:0;pointer-events:none}
+.gate-card{width:min(100%,560px);max-height:92dvh;overflow:auto;text-align:center;padding:clamp(22px,4vmin,40px) clamp(20px,4vmin,44px);border-radius:18px;
+  background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.45);transition:opacity .25s}
+.gate-card.fade{opacity:0}
+.gate-card h2{margin:4px 0 12px;font:700 clamp(21px,3.4vmin,30px)/1.2 Cinzel,serif;color:var(--bone);text-wrap:balance}
+.gate-card p{margin:0 0 12px}
+.gate-card b{color:var(--gold);font-weight:500}
+.g-kicker{font:500 14px/1 Cinzel,serif!important;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.g-small{font-size:15px;color:var(--mute)}
+.g-preview{font-style:italic}
+.g-wait{font-style:italic;color:var(--mute);margin:20px 0!important}
+.g-q{display:block;cursor:text}
+.gate-card textarea{display:block;width:100%;resize:none;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(4,5,16,.7);color:var(--ink);
+  font:18px/1.4 "EB Garamond",Georgia,serif;text-align:left}
+.gate-card textarea::placeholder{color:rgba(185,178,162,.55);font-style:italic}
+.gate-card textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,189,106,.18)}
+.g-count{text-align:right;font-size:13px;color:var(--mute);margin:4px 2px 10px!important}
+.g-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;margin:6px 4px 12px;border:0;border-radius:26px;cursor:pointer;text-decoration:none;
+  background:var(--gold);color:#140c06;font:700 16px/1 Cinzel,serif;letter-spacing:.05em;box-shadow:0 0 0 1px var(--gold2),0 8px 30px rgba(224,189,106,.3);transition:filter .2s,opacity .2s}
+.g-btn:hover{filter:brightness(1.08)}
+.g-btn:disabled{opacity:.4;cursor:default;filter:none}
+.g-btn:focus-visible,.g-link:focus-visible,.g-text:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+.g-btn.twitch{background:#9146ff;color:#fff;box-shadow:0 0 0 1px #b38cff,0 8px 30px rgba(145,70,255,.35)}
+.g-btn.ghost{background:none;color:var(--gold);box-shadow:inset 0 0 0 1px var(--line)}
+.g-link{display:block;color:var(--mute);font-size:15px}
+.g-foot{font-size:14px;color:var(--mute);margin:6px 0 0!important}
+.g-foot a,.g-text{color:var(--mute);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;font-size:14px}
+.s-gate .note{display:block}
+
+.asked{margin:4px 0 0;max-width:min(92vw,820px);font-style:italic;color:var(--mute);font-size:clamp(15px,2vmin,18px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.speak{flex:none;margin-top:10px;min-height:42px;padding:0 22px;border-radius:21px;border:1px solid var(--gold2);background:rgba(10,12,30,.8);color:var(--gold);cursor:pointer;
+  font:700 15px/1 Cinzel,serif;letter-spacing:.06em;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1),background .2s}
+.speak{visibility:hidden}
+.speak.on{visibility:visible;opacity:1;transform:none;animation:speakPulse 2.2s ease-in-out infinite}
+.speak.active{background:var(--gold);color:#140c06;animation:none}
+.speak:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+@keyframes speakPulse{0%,100%{box-shadow:0 0 8px 1px rgba(255,214,130,.35)}50%{box-shadow:0 0 22px 6px rgba(255,224,150,.75)}}
+.desc .q-h{font:italic 500 clamp(18px,2.6vmin,22px)/1.3 "EB Garamond",serif;color:var(--bone);margin:4px 0 10px}
+.syn{text-align:left;font-size:17px;line-height:1.55;text-wrap:pretty}
+.syn p{margin:0 0 10px}
+.syn-wait{text-align:center;font-style:italic;color:var(--mute);margin-top:2dvh!important}
+.dots i{font-style:normal;animation:dot 1.4s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{opacity:.15}40%{opacity:1}}
+.caret{display:inline-block;width:.5em;height:1em;vertical-align:-.1em;margin-left:2px;background:var(--gold);opacity:.7;animation:dot 1s infinite}
+@media (max-width:700px){
+  .asked{align-self:stretch;text-align:left;padding:0 130px 0 16px;font-size:15px}
+  .gate{padding:3dvh 5vw}
+}
+@media (prefers-reduced-motion:reduce){.gate,.gate-card,.speak{transition-duration:.01s!important}.speak.on{animation:none}}

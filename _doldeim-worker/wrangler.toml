@@ -1,0 +1,18 @@
+# Doldeim premium backend. Setup steps: see README.md in this folder.
+name = "doldeim"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+TWITCH_CLIENT_ID = "REPLACE_WITH_TWITCH_CLIENT_ID"
+TWITCH_BROADCASTER_ID = "REPLACE_WITH_NRG_USER_ID"
+ALLOWED_ORIGINS = "https://nrg.wtf,https://www.nrg.wtf,http://localhost:5173"
+FREE_PER_DAY = "1"
+SUB_DAILY_CAP = "100"
+RESET_TIMEZONE = "America/Los_Angeles"
+ALWAYS_ALLOW = ""
+MODEL = "claude-opus-5-5"
+
+[[kv_namespaces]]
+binding = "READINGS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

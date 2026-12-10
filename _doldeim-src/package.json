@@ -1,17 +1,18 @@
 {
-  "name": "tarot-simulator",
+  "name": "doldeim-the-reader",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Doldeim the Reader tarot pages",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "dev:premium": "vite --mode premium",
+    "build": "vite build && vite build --mode premium",
+    "deploy": "npm run build && cp dist/index.html ../Doldeim/index.html && mkdir -p ../Doldeim/Premium && cp dist-premium/premium.html ../Doldeim/Premium/index.html",
+    "typecheck": "tsc --noEmit -p ."
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
     "vite-plugin-singlefile": "^2.3.4"
-  }
+  },
+  "private": true
 }
