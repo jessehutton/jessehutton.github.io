@@ -17,7 +17,8 @@ import { SYSTEM_PROMPT, cleanQuestion, fallbackSynopsis, userMessage } from '../
 export interface Env {
   ANTHROPIC_API_KEY: string;      // secret: wrangler secret put ANTHROPIC_API_KEY
   TWITCH_CLIENT_ID: string;       // public client id of the Twitch app
-  TWITCH_BROADCASTER_ID: string;  // numeric user id of the channel (nrg_)
+  TWITCH_CHANNEL: string;         // channel login, e.g. nrg_ (its numeric id is looked up and cached)
+  TWITCH_BROADCASTER_ID?: string; // optional: skip the lookup
   ALLOWED_ORIGINS: string;        // comma-separated, e.g. https://nrg.wtf,http://localhost:5173
   FREE_PER_DAY?: string;          // followers' free readings per day, default 1
   SUB_DAILY_CAP?: string;         // abuse guard for subscribers, default 100
@@ -77,8 +78,20 @@ async function helix(path: string, viewer: Viewer, env: Env): Promise<Response> 
   });
 }
 
+async function broadcasterId(viewer: Viewer, env: Env): Promise<string> {
+  if (env.TWITCH_BROADCASTER_ID) return env.TWITCH_BROADCASTER_ID;
+  const key = `broadcaster:${env.TWITCH_CHANNEL.toLowerCase()}`;
+  const cached = await env.READINGS.get(key);
+  if (cached) return cached;
+  const r = await helix(`users?login=${encodeURIComponent(env.TWITCH_CHANNEL)}`, viewer, env);
+  const id = r.ok ? ((await r.json()) as { data: { id: string }[] }).data[0]?.id : undefined;
+  if (!id) throw new Error(`Twitch channel ${env.TWITCH_CHANNEL} not found`);
+  await env.READINGS.put(key, id);
+  return id;
+}
+
 async function tierOf(viewer: Viewer, env: Env): Promise<Tier> {
-  const b = env.TWITCH_BROADCASTER_ID;
+  const b = await broadcasterId(viewer, env);
   if (viewer.id === b || list(env.ALWAYS_ALLOW).includes(viewer.login.toLowerCase())) return 'subscriber';
   // Subscribed? 200 = yes, 404 = no. Needs scope user:read:subscriptions.
   const sub = await helix(`subscriptions/user?broadcaster_id=${b}&user_id=${viewer.id}`, viewer, env);
