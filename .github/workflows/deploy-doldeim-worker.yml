@@ -1,0 +1,56 @@
+# Deploys the Doldeim premium backend (_doldeim-worker) to Cloudflare.
+# Needs three repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ANTHROPIC_API_KEY.
+# Until they exist, the job skips itself instead of failing.
+name: Deploy Doldeim worker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "_doldeim-worker/**"
+      - "_doldeim-src/src/lib/**"
+      - "_doldeim-src/src/data/**"
+      - ".github/workflows/deploy-doldeim-worker.yml"
+
+concurrency: deploy-doldeim-worker
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: _doldeim-worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice::Cloudflare or Anthropic secrets are not set yet, so the worker was not deployed."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+        working-directory: .
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          node-version: 22
+      - name: Install
+        if: steps.check.outputs.ready == 'true'
+        run: npm ci
+      - name: Type-check
+        if: steps.check.outputs.ready == 'true'
+        run: npm run typecheck
+      - name: Deploy
+        if: steps.check.outputs.ready == 'true'
+        run: npx wrangler deploy
+      - name: Set the Anthropic API key
+        if: steps.check.outputs.ready == 'true'
+        run: printf '%s' "$ANTHROPIC_API_KEY" | npx wrangler secret put ANTHROPIC_API_KEY

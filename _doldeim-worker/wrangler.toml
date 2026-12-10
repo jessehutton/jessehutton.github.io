@@ -1,0 +1,19 @@
+# Doldeim premium backend. Setup steps: see README.md in this folder.
+name = "doldeim"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+TWITCH_CLIENT_ID = "r733wahob1cuwcxcfqg37vfhrrs0l6"
+TWITCH_CHANNEL = "nrg_"
+ALLOWED_ORIGINS = "https://nrg.wtf,https://www.nrg.wtf,http://localhost:5173"
+FREE_PER_DAY = "1"
+SUB_DAILY_CAP = "100"
+RESET_TIMEZONE = "America/Los_Angeles"
+ALWAYS_ALLOW = ""
+MODEL_SUBSCRIBER = "claude-opus-5-5"
+MODEL_FREE = "claude-haiku-5-5"
+
+# No id: wrangler creates the namespace ("doldeim-readings") on the first deploy.
+[[kv_namespaces]]
+binding = "READINGS"
