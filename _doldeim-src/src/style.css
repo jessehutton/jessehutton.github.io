@@ -9,7 +9,7 @@ LAYOUT: one fixed screen per stage, no scrolling; content in the centre 80%.
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;height:100dvh;overflow:hidden;background:var(--night);color:var(--ink);font:17px/1.5 "EB Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100dvh;font-variant-ligatures:no-discretionary-ligatures no-historical-ligatures;overflow:hidden;background:var(--night);color:var(--ink);font:17px/1.5 "EB Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 
@@ -53,7 +53,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- title ---------- */
 .title{position:fixed;left:50%;top:46%;z-index:3;margin:0;transform:translate(-50%,-50%) scale(1.08);width:max-content;max-width:92vw;text-align:center;
-  font:700 clamp(38px,8.4vw,120px)/1.05 "Cinzel Decorative",Cinzel,serif;letter-spacing:.5em;opacity:0;text-wrap:balance;
+  font:700 clamp(38px,8.4vw,120px)/1.05 "Cinzel Decorative",Cinzel,serif;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"clig" 0,"hlig" 0;font-kerning:none;letter-spacing:.5em;opacity:0;text-wrap:balance;
   background:linear-gradient(180deg,#fff6d8 0%,#e9c977 48%,#a8843a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 22px rgba(255,214,140,.35));pointer-events:none}
 .title.t-in{opacity:1;letter-spacing:.08em;transform:translate(-50%,-50%) scale(1);transition:opacity 2.4s ease,letter-spacing 3.2s cubic-bezier(.2,.7,.2,1),transform 3.2s ease}
