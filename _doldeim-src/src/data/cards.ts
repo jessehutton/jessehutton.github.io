@@ -1,4 +1,11 @@
 import type { TarotCard, Suit, Rank, Element, YesNo, CardFace } from './types';
+import { MAJOR_DETAIL } from './details/major';
+import { WANDS_DETAIL } from './details/wands';
+import { CUPS_DETAIL } from './details/cups';
+import { SWORDS_DETAIL } from './details/swords';
+import { PENTACLES_DETAIL } from './details/pentacles';
+
+const DETAIL: Record<string, [string, string]> = { ...MAJOR_DETAIL, ...WANDS_DETAIL, ...CUPS_DETAIL, ...SWORDS_DETAIL, ...PENTACLES_DETAIL };
 
 // Rider-Waite-Smith meanings, from the project research doc.
 // Row: [name, upright keywords, upright meaning, reversed keywords, reversed meaning]
@@ -113,8 +120,8 @@ function yesNoFor(name: string, reversed: boolean): YesNo {
 }
 
 const kw = (s: string) => s.split(',').map((k) => k.trim());
-const face = (name: string, k: string, meaning: string, reversed: boolean): CardFace => ({
-  keywords: kw(k), meaning, yesNo: yesNoFor(name, reversed),
+const face = (id: string, name: string, k: string, meaning: string, reversed: boolean): CardFace => ({
+  keywords: kw(k), meaning, detail: DETAIL[id][reversed ? 1 : 0], yesNo: yesNoFor(name, reversed),
 });
 const slug = (s: string) => s.toLowerCase().replace(/^the /, '').replace(/[^a-z]+/g, '-');
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -124,7 +131,7 @@ export const CARDS: TarotCard[] = [
     const id = `major-${String(i).padStart(2, '0')}-${slug(name)}`;
     return {
       id, name, arcana: 'major', number: i, image: `/tarot/${id}.webp`,
-      upright: face(name, uk, um, false), reversed: face(name, rk, rm, true),
+      upright: face(id, name, uk, um, false), reversed: face(id, name, rk, rm, true),
     };
   }),
   ...(Object.keys(MINOR) as Suit[]).flatMap((suit) =>
@@ -135,7 +142,7 @@ export const CARDS: TarotCard[] = [
       return {
         id, name, arcana: 'minor', number: i + 1, suit, rank, element: SUIT_ELEMENT[suit],
         image: `/tarot/${id}.webp`,
-        upright: face(name, uk, um, false), reversed: face(name, rk, rm, true),
+        upright: face(id, name, uk, um, false), reversed: face(id, name, rk, rm, true),
       };
     }),
   ),

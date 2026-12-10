@@ -112,7 +112,7 @@ button{font:inherit;color:inherit}
 @keyframes pulse{0%,100%{box-shadow:0 0 10px 2px rgba(255,214,130,.55),0 0 28px 6px rgba(224,189,106,.25)}50%{box-shadow:0 0 22px 6px rgba(255,224,150,.95),0 0 60px 18px rgba(224,189,106,.45)}}
 .arrow{display:none}
 
-.desc{flex:none;width:min(100%,680px);height:min(23dvh,210px);overflow-y:auto;text-align:center;transition:opacity .35s ease;margin-top:12px;padding:12px 22px;border-radius:14px;background:rgba(6,8,22,.78);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.desc{flex:none;width:min(100%,780px);height:min(31dvh,300px);overflow-y:auto;text-align:center;transition:opacity .35s ease;margin-top:12px;padding:12px 22px;border-radius:14px;background:rgba(6,8,22,.78);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .desc.fade{opacity:0}
 .desc .hint{font-style:italic;color:var(--mute);margin-top:3dvh}
 .desc .pos{margin:0;font-size:15px;color:var(--mute)}
@@ -121,6 +121,8 @@ button{font:inherit;color:inherit}
 .desc h4 em{font:italic 400 17px "EB Garamond",serif;color:var(--gold);margin-left:8px}
 .desc .kw{margin:2px 0 6px;font-style:italic;color:var(--mute);font-size:16px}
 .desc p{margin:0}
+.desc .detail{text-align:left;font-size:16px;line-height:1.5;text-wrap:pretty;margin-top:4px}
+.desc{scrollbar-width:thin;scrollbar-color:var(--gold2) transparent}
 .desc .yn{font:700 20px Cinzel,serif;color:var(--gold);margin-top:8px}
 
 .again{position:fixed;z-index:6;right:max(2.5vw,14px);top:50%;transform:translate(140%,-50%);opacity:0;min-height:52px;padding:0 26px;border:0;border-radius:26px;cursor:pointer;
@@ -141,7 +143,7 @@ button{font:inherit;color:inherit}
   .arrow{display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:64px;border:0;background:none;color:var(--gold);font-size:46px;line-height:1;cursor:pointer;text-shadow:0 0 10px #000}
   .arrow:disabled{opacity:.2;cursor:default}
   .prev{left:4px}.next{right:4px}
-  .desc{width:calc(100% - 32px);height:min(30dvh,260px)}
+  .desc{width:calc(100% - 32px);height:min(40dvh,340px);padding:12px 16px}
   .again{top:max(1.5dvh,10px);right:12px;min-height:44px;padding:0 18px;font-size:14px;transform:translateY(-200%)}
   .again.on{transform:none}
   .sp-name{align-self:stretch;text-align:left;padding:10px 130px 0 16px}

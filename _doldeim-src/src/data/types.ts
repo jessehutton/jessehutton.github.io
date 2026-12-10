@@ -11,7 +11,8 @@ export type YesNo = 'yes' | 'no' | 'maybe';
 
 export interface CardFace {
   keywords: string[];
-  meaning: string;
+  meaning: string;      // one-line summary
+  detail: string;       // 500-1000 character reading
   yesNo: YesNo;
 }
 
@@ -74,6 +75,7 @@ export interface PositionResult {
   orientation: 'upright' | 'reversed';
   keywords: string[];
   meaning: string;
+  detail: string;
   weight: number;
 }
 

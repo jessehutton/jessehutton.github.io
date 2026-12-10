@@ -50,7 +50,7 @@ export function results(reading: Reading): PositionResult[] {
     const f = d.reversed ? card.reversed : card.upright;
     return {
       position: p.name, positionMeaning: p.meaning, card: card.name, cardId: card.id,
-      orientation: d.reversed ? 'reversed' : 'upright', keywords: f.keywords, meaning: f.meaning, weight: p.weight,
+      orientation: d.reversed ? 'reversed' : 'upright', keywords: f.keywords, meaning: f.meaning, detail: f.detail, weight: p.weight,
     };
   });
 }

@@ -241,7 +241,7 @@ function select(i: number) {
     <p class="pos"><b>${esc(x.position)}</b> &middot; ${esc(x.positionMeaning)}</p>
     <h4>${esc(x.card)}${x.orientation === 'reversed' ? '<em>Reversed</em>' : ''}</h4>
     <p class="kw">${x.keywords.map(esc).join(' · ')}</p>
-    <p>${esc(x.meaning)}</p>
+    <p class="detail">${esc(x.detail)}</p>
     ${yn ? `<p class="yn">${YN[yn]}</p>` : ''}`;
   desc.classList.add('fade');
   window.setTimeout(() => { desc.innerHTML = html; desc.scrollTop = 0; desc.classList.remove('fade'); }, reduced ? 0 : 350);
