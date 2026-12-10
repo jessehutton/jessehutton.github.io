@@ -14,6 +14,7 @@ ALWAYS_ALLOW = ""
 MODEL_SUBSCRIBER = "claude-opus-5-5"
 MODEL_FREE = "claude-haiku-5-5"
 
-# No id: wrangler creates the namespace ("doldeim-readings") on the first deploy.
+# Created by the first deploy as "doldeim-readings".
 [[kv_namespaces]]
 binding = "READINGS"
+id = "28f5d2eec44147ccbc574124e3b919fd"
