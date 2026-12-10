@@ -4,7 +4,7 @@ main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
 [vars]
-TWITCH_CLIENT_ID = "REPLACE_WITH_TWITCH_CLIENT_ID"
+TWITCH_CLIENT_ID = "r733wahob1cuwcxcfqg37vfhrrs0l6"
 TWITCH_CHANNEL = "nrg_"
 ALLOWED_ORIGINS = "https://nrg.wtf,https://www.nrg.wtf,http://localhost:5173"
 FREE_PER_DAY = "1"
