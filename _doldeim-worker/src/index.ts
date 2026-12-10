@@ -23,7 +23,8 @@ export interface Env {
   SUB_DAILY_CAP?: string;         // abuse guard for subscribers, default 100
   RESET_TIMEZONE?: string;        // when "a day" starts, default America/Los_Angeles
   ALWAYS_ALLOW?: string;          // comma-separated Twitch logins with unlimited access (mods, testers)
-  MODEL?: string;                 // default claude-opus-5-5
+  MODEL_SUBSCRIBER?: string;      // default claude-opus-5-5
+  MODEL_FREE?: string;            // followers' free reading, default claude-haiku-5-5
   READINGS: KVNamespace;          // counters and cached synopses
 }
 
@@ -146,15 +147,19 @@ async function reading(req: Request, viewer: Viewer, env: Env, ctx: ExecutionCon
   ctx.waitUntil((async () => {
     let written = '';
     try {
-      const stream = client.beta.messages.stream({
-        model: env.MODEL || 'claude-opus-5-5',
+      // Subscribers get Opus; followers' free reading uses Haiku.
+      const sub = acc.tier === 'subscriber';
+      const params = {
+        model: sub ? env.MODEL_SUBSCRIBER || 'claude-opus-5-5' : env.MODEL_FREE || 'claude-haiku-5-5',
         max_tokens: 4000,
-        output_config: { effort: 'low' },          // short guided prose: low effort keeps it quick and cheap
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',                         // if the model declines, the API retries on a fallback model
+        output_config: { effort: 'low' as const },   // short guided prose: low effort keeps it quick and cheap
         system: SYSTEM_PROMPT,
-        messages: [{ role: 'user', content: userMessage(payload) }],
-      });
+        messages: [{ role: 'user' as const, content: userMessage(payload) }],
+      };
+      // Server-side fallbacks (retry on another model if one declines) exist for Opus, not Haiku.
+      const stream = sub
+        ? client.beta.messages.stream({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' })
+        : client.beta.messages.stream(params);
       for await (const ev of stream) {
         if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta') {
           written += ev.delta.text;

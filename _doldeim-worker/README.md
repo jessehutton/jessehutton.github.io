@@ -36,7 +36,7 @@ Both need `Authorization: Bearer <twitch user access token>` and an allowed `Ori
 
 ## Model and cost
 
-`MODEL` defaults to `claude-opus-5-5` at low effort, roughly 2 to 4 cents per reading (a Celtic Cross sends about 4,000 tokens of card text). Set `MODEL = "claude-haiku-5-5"` for a fraction of a cent per reading with simpler prose. Server-side fallbacks are on, so if the model declines a request the API retries it on a fallback model.
+Subscribers' readings use `MODEL_SUBSCRIBER` (default `claude-opus-5-5`, about 2 to 4 cents a reading; a Celtic Cross sends about 4,000 tokens of card text). Followers' free readings use `MODEL_FREE` (default `claude-haiku-5-5`, well under a cent). Both run at low effort. Subscriber readings have server-side fallbacks on, so if Opus declines a request the API retries it on a fallback model; for either model, a failure shows the static summary.
 
 ## Local development
 

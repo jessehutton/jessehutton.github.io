@@ -11,7 +11,8 @@ FREE_PER_DAY = "1"
 SUB_DAILY_CAP = "100"
 RESET_TIMEZONE = "America/Los_Angeles"
 ALWAYS_ALLOW = ""
-MODEL = "claude-opus-5-5"
+MODEL_SUBSCRIBER = "claude-opus-5-5"
+MODEL_FREE = "claude-haiku-5-5"
 
 [[kv_namespaces]]
 binding = "READINGS"
